@@ -3,21 +3,33 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "copy-cesium": "node scripts/copy-cesium.mjs",
+    "dev": "npm run build-data && npm run copy-cesium && next dev",
+    "build": "npm run build-data && npm run copy-cesium && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build-data": "node scripts/build-country-layers.mjs"
   },
   "dependencies": {
+    "@turf/area": "^7.3.5",
+    "@turf/boolean-point-in-polygon": "^7.3.5",
+    "@turf/polygon-to-line": "^7.3.5",
+    "@turf/simplify": "^7.3.5",
+    "cesium": "^1.141.0",
     "next": "16.2.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "satellite.js": "^7.0.1",
+    "ws": "^8.21.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/geojson": "^7946.0.16",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/ws": "^8.18.1",
+    "cpx2": "^9.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "tailwindcss": "^4",
